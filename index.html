@@ -1,5 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Something for you</title><meta property="og:title" content="Something for you"><meta property="og:description" content="Turn your sound on and open me">
-<style>html{background:#141a45}</style>
-<script>location.replace('joshan%20and%20varshu.html'+location.hash)</script></head><body></body></html>
+<style>html,body{margin:0;height:100%;background:#141a45;color:#fff4e6;font:500 20px/1.5 system-ui,sans-serif}p{height:100%;margin:0;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}</style></head>
+<body><p id="m">Opening your gift</p>
+<script>(async()=>{const m=document.getElementById('m'),k=location.hash.slice(1),f='joshan%20and%20varshu.html';
+if(!k){m.textContent='This gift opens only with its full link. Please tap the original link again.';return}
+let h;try{const r=await fetch(f);if(!r.ok)throw 0;h=await r.text()}catch(e){m.textContent='The internet connection dropped. Please refresh the page.';return}
+try{const b=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),d=b(h.split('type="text/plain">')[1].split('<')[0]),y=await crypto.subtle.importKey('raw',b(k),'AES-GCM',false,['decrypt']),t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},y,d.slice(12))).replace('if(m>27&&slow<4)','if(m>40&&slow<3)');document.open();document.write(t);document.close()}
+catch(e){m.textContent='This link looks incomplete. Please tap the original link again.'}})()</script></body></html>
